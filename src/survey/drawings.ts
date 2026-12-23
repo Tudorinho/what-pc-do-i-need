@@ -33,7 +33,8 @@ function face(cells: number): string {
         );
     }
   }
-  return squares;
+  // Crisp edges, or thin lines show between the squares.
+  return `<g shape-rendering="crispEdges">${squares}</g>`;
 }
 
 const city = [
@@ -45,7 +46,7 @@ const city = [
 ]
   .map(
     ([x, y, width]) =>
-      box(x, y, width, 420, "#17103d") +
+      box(x, y, width, 520, "#17103d") +
       [0, 1, 2, 3]
         .map((floor) => box(x + 14, y + 24 + floor * 44, width - 40, 9, floor % 2 ? "#2ff3e0" : "#ffe14d"))
         .join(""),
@@ -98,7 +99,7 @@ export const panels: Record<AnswerValue, Panel> = {
   apex: panel(
     "#c93a27",
     "#fff",
-    `${box(0, 0, 400, 520, "#ffb48a")}<circle cx="200" cy="190" r="110" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="40 14"/><path d="M-20 400 90 190l70 90 90-150 170 270z" fill="#b5321f"/><path d="m-20 440 130-120 80 60 90-90 160 150z" fill="#7d1d14"/>`,
+    `${box(0, 0, 400, 520, "#ffb48a")}<circle cx="200" cy="190" r="110" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="40 14"/><path d="M-20 400 90 190l70 90 90-150 170 270v130H-20z" fill="#b5321f"/><path d="m-20 440 130-120 80 60 90-90 160 150v100H-20z" fill="#7d1d14"/>`,
   ),
   rdr2: panel(
     "#8d2a1c",

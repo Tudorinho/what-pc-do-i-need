@@ -50,9 +50,11 @@ const look = computed(() => panels[props.option.value]);
   outline-offset: -9px;
 }
 
+/* No height of its own, or the drawing would push the words off the screen. */
 .drawing {
-  flex: 1;
+  flex: 1 1 0;
   width: 100%;
+  height: 0;
   min-height: 0;
 }
 

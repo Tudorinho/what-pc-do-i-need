@@ -8,7 +8,8 @@ test("five answers lead to a PC", async ({ page }) => {
     await page.getByRole("button", { name: new RegExp(`^${answer}`) }).click();
   }
   await expect(page).toHaveURL(/use=games&game=apex&fps=240&res=1080p&extra=none$/);
-  await expect(page.getByRole("group")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A PC for Apex Legends at 240 fps, 1080p");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 });
 
 test("the whole survey works from the keyboard, and each question takes the focus", async ({ page }) => {
@@ -72,4 +73,15 @@ test("with reduced motion the ball stands still and panels do not grow", async (
   expect(moving).toBe("none");
   await page.getByRole("button", { name: "144 fps" }).click();
   await expect(page.getByRole("heading", question("What screen will you use?"))).toBeVisible();
+});
+
+test("every answer can be read without scrolling on a laptop", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  for (const address of ["./", "./?use=games", "./?use=games&game=apex", "./?use=create"]) {
+    await page.goto(address);
+    for (const button of await page.getByRole("group").getByRole("button").all()) {
+      const words = await button.locator(".words").boundingBox();
+      expect(words!.y + words!.height, address).toBeLessThanOrEqual(701);
+    }
+  }
 });

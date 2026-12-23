@@ -113,7 +113,7 @@ async function pick(option: Option, event: MouseEvent) {
 .panels {
   flex: 1;
   display: flex;
-  min-height: 25rem;
+  min-height: 20rem;
 }
 
 @media (max-width: 47.5rem) {
