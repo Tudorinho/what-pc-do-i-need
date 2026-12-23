@@ -79,6 +79,7 @@ export interface Cooler extends Part {
 export interface Psu extends Part {
   slot: "psu";
   watts: number;
+  lengthMm: number;
 }
 
 export interface Case extends Part {
@@ -86,6 +87,7 @@ export interface Case extends Part {
   sizes: BoardSize[];
   gpuMm: number;
   coolerMm: number;
+  psuMm: number;
   small: boolean;
   tags: ("quiet" | "looks")[];
 }
