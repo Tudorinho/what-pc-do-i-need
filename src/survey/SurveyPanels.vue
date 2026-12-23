@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, useTemplateRef, watch, watchEffect } from "vue";
+import { computed, inject, nextTick, onMounted, useTemplateRef, watch, watchEffect } from "vue";
 import { useRouter } from "vue-router";
 import { backdropKey } from "../backdrop";
 import AnswerPanel from "./AnswerPanel.vue";
@@ -23,6 +23,10 @@ watchEffect(() => {
 });
 
 const heading = useTemplateRef("heading");
+onMounted(() => {
+  // Coming back from a result, not opening the site.
+  if (history.state?.back || history.state?.forward) heading.value?.focus({ preventScroll: true });
+});
 watch(
   () => question.value?.id,
   async () => {
@@ -50,16 +54,22 @@ async function grow(panel: Element, colour: string): Promise<HTMLElement | null>
 
 let busy = false;
 async function pick(option: Option, event: MouseEvent) {
-  // One answer at a time: a second click while the panel grows would answer the next question unseen.
-  if (busy) return;
+  // One answer at a time. The second half of a double click would answer the next question unseen.
+  if (busy || event.detail > 1) return;
   busy = true;
-  const cover = await grow(event.currentTarget as Element, panels[option.value].background);
-  await router.push({ path: "/", query: toQuery(withAnswer(props.answers, question.value.id, option.value)) });
-  await nextTick();
-  busy = false;
-  if (!cover) return;
-  await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
-  cover.remove();
+  const from = router.currentRoute.value.fullPath;
+  const target = { path: "/", query: toQuery(withAnswer(props.answers, question.value.id, option.value)) };
+  let cover: HTMLElement | null = null;
+  try {
+    cover = await grow(event.currentTarget as Element, panels[option.value].background);
+    // Someone who went elsewhere in the meantime wins over the panel.
+    if (router.currentRoute.value.fullPath === from) await router.push(target);
+    await nextTick();
+    await cover?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
+  } finally {
+    cover?.remove();
+    busy = false;
+  }
 }
 </script>
 
@@ -74,7 +84,14 @@ async function pick(option: Option, event: MouseEvent) {
     </p>
   </div>
   <p v-if="question?.hint" class="hint">{{ question.hint }}</p>
-  <div v-if="question" :key="question.id" class="panels" role="group" :aria-label="question.text">
+  <div
+    v-if="question"
+    :key="question.id"
+    class="panels"
+    :class="{ many: question.options.length > 4 }"
+    role="group"
+    :aria-label="question.text"
+  >
     <AnswerPanel
       v-for="option in question.options"
       :key="option.value"
@@ -114,6 +131,15 @@ async function pick(option: Option, event: MouseEvent) {
   flex: 1;
   display: flex;
   min-height: 20rem;
+}
+
+/* Six panels side by side are too narrow for their names on a tablet. */
+@media (min-width: 47.5625rem) and (max-width: 68rem) {
+  .many {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(16rem, 1fr);
+  }
 }
 
 @media (max-width: 47.5rem) {

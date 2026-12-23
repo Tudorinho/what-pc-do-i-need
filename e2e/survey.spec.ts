@@ -85,3 +85,47 @@ test("every answer can be read without scrolling on a laptop", async ({ page }) 
     }
   }
 });
+
+test("going back while a panel grows never leaves the page covered", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Playing games" }).click();
+  await expect(page.getByRole("heading", question("Which game matters most to you?"))).toBeVisible();
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: "Fortnite" }).click();
+  await page.waitForTimeout(100);
+  await page.goBack();
+  await page.waitForTimeout(900);
+  await expect(page.getByRole("heading", question("What is this PC mostly for?"))).toBeVisible();
+  await page.getByRole("button", { name: "Films and browsing" }).click({ timeout: 2000 });
+  await expect(page.getByRole("heading", question("Where will it live?"))).toBeVisible();
+});
+
+test("with reduced motion a double click still answers one question", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Playing games" }).dblclick();
+  await page.waitForTimeout(300);
+  await expect(page).toHaveURL(/\?use=games$/);
+});
+
+test("game names are whole on a tablet", async ({ page }) => {
+  for (const width of [768, 820, 900, 1024]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("./?use=games");
+    const cut = await page.locator(".title").evaluateAll(
+      (titles) =>
+        titles.filter((title) => {
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          return range.getBoundingClientRect().right > title.closest("button")!.getBoundingClientRect().right;
+        }).length,
+    );
+    expect(cut, `${width}px`).toBe(0);
+  }
+});
+
+test("returning from a result puts the focus on the question", async ({ page }) => {
+  await page.goto("./?use=films&room=tv&extra=none");
+  await page.getByRole("link", { name: "Change the last answer" }).click();
+  await expect(page.getByRole("heading", question("What else do you care about?"))).toBeFocused();
+});
