@@ -45,6 +45,7 @@ defineEmits<{ pick: [slot: Slot] }>();
   background: var(--block);
   color: var(--text);
   transform-origin: bottom;
+  transition: margin-top 0.25s var(--ease);
   animation: rise 0.7s var(--ease) backwards;
 }
 
@@ -68,7 +69,7 @@ defineEmits<{ pick: [slot: Slot] }>();
 
 .price {
   position: absolute;
-  top: 1.625rem;
+  top: 0.875rem;
   right: 0.75rem;
   left: 0.875rem;
   overflow: hidden;
@@ -76,8 +77,9 @@ defineEmits<{ pick: [slot: Slot] }>();
   white-space: nowrap;
 }
 
-.block[aria-expanded="true"] {
-  box-shadow: inset 0 0.75rem currentColor;
+/* The open block stands taller than the rest. */
+.block[aria-expanded="false"] {
+  margin-top: 1.25rem;
 }
 
 .block:hover .name {
@@ -128,6 +130,10 @@ defineEmits<{ pick: [slot: Slot] }>();
     top: 0.875rem;
     right: var(--edge);
     left: auto;
+  }
+
+  .block[aria-expanded="false"] {
+    margin-top: 0;
   }
 
   .block[aria-expanded="true"] {

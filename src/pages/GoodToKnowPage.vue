@@ -99,7 +99,7 @@ const readOn = day(sourcesFor("cyberpunk")[0].source.read);
         </div>
         <div>
           <h3>Photos, music, video and 3D</h3>
-          <p>What the programs themselves ask for.</p>
+          <p>What the programs ask for.</p>
           <ul>
             <li v-for="profile in profiles" :key="profile.name">
               <a :href="profile.basis.sources[0].url" target="_blank" rel="noopener">{{
