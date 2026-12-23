@@ -11,7 +11,7 @@ defineProps<{ about: string; basis: Basis }>();
     <template v-if="basis.label === 'Measured'">
       <p>
         {{ Math.round(basis.fps) }} fps on average at {{ basis.resolution }}. Settings: {{ basis.settings }}. Tested
-        together with a {{ basis.bench }}.
+        together with a {{ basis.bench }}. {{ basis.note }}
       </p>
       <p>
         <a :href="basis.source.url" target="_blank" rel="noopener">{{ basis.source.title }}</a>

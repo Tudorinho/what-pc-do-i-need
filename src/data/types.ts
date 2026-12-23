@@ -132,6 +132,8 @@ export interface Measured {
   resolution: Resolution;
   bench: string;
   source: Source;
+  /** Something a careful reader should know, such as another test that disagrees. */
+  note?: string;
 }
 
 /** Deliberately has no fps field: the site never shows a number nobody measured. */

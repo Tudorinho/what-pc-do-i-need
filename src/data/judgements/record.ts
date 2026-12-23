@@ -20,9 +20,10 @@ export const measured = (
   settings: string,
   source: Source,
   bench = FAST_BENCH,
+  note?: string,
 ): Judgement => ({
   reaches: targetBelow(fps),
-  basis: { label: "Measured", fps, resolution, settings, bench, source },
+  basis: { label: "Measured", fps, resolution, settings, bench, source, ...(note && { note }) },
 });
 
 export const estimate = (reaches: Reaches, why: string, ...sources: [Source, ...Source[]]): Judgement => ({

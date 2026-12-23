@@ -60,7 +60,12 @@ export const cs2: GameJudgements = {
     ],
     rx9070xt: [
       measured(339, "1080p", VERY_HIGH, from.pcguide9070xt),
-      measured(231, "1440p", VERY_HIGH, from.pcguide9070xt),
+      estimate(
+        240,
+        "It falls just short of 240 fps at Very High settings, and competitive settings are much lighter.",
+        from.pcguide9070xt,
+        from.computerbaseCs2,
+      ),
       measured(110, "4K", VERY_HIGH, from.pcguide9070xt),
     ],
     rtx5070ti: [

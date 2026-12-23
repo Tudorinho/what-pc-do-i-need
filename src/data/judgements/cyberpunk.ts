@@ -26,7 +26,14 @@ export const cyberpunk: GameJudgements = {
       "In a comparison of processors it stays well above 60 fps but short of 144 fps. The page does not name its settings.",
       from.wccftechCpu,
     ),
-    "r7-7800x3d": measured(190, "1080p", HIGH, from.geekawhat9950x3d, "GeForce RTX 4080 Super"),
+    "r7-7800x3d": measured(
+      190,
+      "1080p",
+      HIGH,
+      from.geekawhat9950x3d,
+      "GeForce RTX 4080 Super",
+      "Another comparison, which does not name its settings, has it just short of 144 fps.",
+    ),
     "r7-9800x3d": measured(223, "1080p", HIGH, from.geekawhat9950x3d, "GeForce RTX 4080 Super"),
   },
   gpu: {
