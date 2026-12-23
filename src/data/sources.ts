@@ -58,6 +58,19 @@ export const sources = {
     "Nemez: Minecraft on recent processors",
     "https://nemez.net/posts/20241117-quick-minecraft-zen5-arrowlake-w11-24h2-testing/",
   ),
+  lightroom: page(
+    "Adobe: Lightroom Classic requirements",
+    "https://helpx.adobe.com/ro/lightroom-classic/desktop/introduction-to-lightroom-classic/system-requirements.html",
+  ),
+  flStudio: page("Image-Line: FL Studio requirements", "https://www.image-line.com/fl-studio/download"),
+  resolve: page(
+    "Blackmagic Design: DaVinci Resolve 20 requirements",
+    "https://www.blackmagicdesign.com/us/support/content/readme/03b73b4e07884309948b326912184f86",
+  ),
+  blender: page(
+    "MyArchitectAI: Blender’s official requirements explained",
+    "https://www.myarchitectai.com/blog/blender-system-requirements",
+  ),
   minecraftWiki: page(
     "Minecraft Wiki: hardware requirements",
     "https://minecraft.wiki/w/Java_Edition_hardware_requirements",
