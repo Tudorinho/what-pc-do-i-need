@@ -16,7 +16,7 @@ export interface Profile {
 /** Making things is judged by what the programs ask for, not by frame rates. */
 export const profiles: Record<Work, Profile> = {
   photo: {
-    name: "photos",
+    name: "editing photos",
     cpu: "r5-9600x",
     gpu: "rtx5060",
     ram: 32,
@@ -33,7 +33,7 @@ export const profiles: Record<Work, Profile> = {
     upgrade: { ram: 64, text: "64 GB of memory helps with panoramas and many large photos open at once." },
   },
   music: {
-    name: "music",
+    name: "making music",
     cpu: "r5-9600x",
     gpu: null,
     ram: 16,
@@ -49,7 +49,7 @@ export const profiles: Record<Work, Profile> = {
     upgrade: { ram: 32, text: "32 GB of memory gives large sample libraries room." },
   },
   video: {
-    name: "videos",
+    name: "editing videos",
     cpu: "r9-9900x",
     gpu: "rtx5060",
     ram: 32,
@@ -66,7 +66,7 @@ export const profiles: Record<Work, Profile> = {
     upgrade: { ram: 64, text: "64 GB of memory keeps long 4K timelines smooth." },
   },
   "3d": {
-    name: "3D models",
+    name: "making 3D models",
     cpu: "r9-9900x",
     gpu: "rtx5060",
     ram: 32,

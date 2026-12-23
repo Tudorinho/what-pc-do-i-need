@@ -85,4 +85,41 @@ describe("what the result says", () => {
       expect(build.upgrade.lei, work).toBeGreaterThan(0);
     }
   });
+
+  test("nothing is left to sell only when no harder goal is in reach", () => {
+    const end = "This is as far as the parts on our list go.";
+    const order = ["1080p", "1440p", "4K"];
+    const gaming = everyAnswer.flatMap((answers) =>
+      answers.use === "games" && answers.extra === "none" ? [{ answers, build: recommend(answers) }] : [],
+    );
+    for (const { answers, build } of gaming) {
+      if (build.missed || build.upgrade.text !== end) continue;
+      const dearer = gaming.filter(
+        (other) =>
+          other.answers.game === answers.game &&
+          !other.build.missed &&
+          other.answers.fps >= answers.fps &&
+          order.indexOf(other.answers.res) >= order.indexOf(answers.res) &&
+          other.build.total > build.total,
+      );
+      expect(
+        dearer.map((other) => describeAnswers(other.answers)),
+        describeAnswers(answers),
+      ).toEqual([]);
+    }
+  });
+
+  test("the upgrade names everything its price pays for", () => {
+    const { upgrade } = recommend({ use: "games", game: "minecraft", fps: 60, res: "1080p", extra: "none" });
+    expect(upgrade.text).toContain("Ryzen 5 9600X, GeForce RTX 5060 8 GB and 32 GB of memory");
+  });
+
+  test("only the furthest free goals are listed, in one readable sentence", () => {
+    const { also } = recommend({ use: "games", game: "apex", fps: 60, res: "1080p", extra: "none" });
+    expect(also).toBe("The same parts should also manage 60 fps at 4K, 144 fps at 1440p and 240 fps at 1080p.");
+  });
+
+  test("titles say what people do, not only what they make", () => {
+    expect(recommend({ use: "create", work: "photo", extra: "none" }).title).toBe("A PC for editing photos");
+  });
 });

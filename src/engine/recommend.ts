@@ -59,6 +59,19 @@ function assemble(wanted: Wanted, reasons: { cpu: string; gpu?: string }, claims
 /** "GeForce RTX 5060 8 GB", without the maker of the card. */
 const shortName = (part: AnyPart) => part.name.replace(/ \(.+\)$/, "");
 
+const inWords = (list: string[]) => new Intl.ListFormat("en-GB").format(list);
+
+/** What the dearer PC has that this one does not, so its price never hides a part. */
+function changes(from: AnyPart[], to: AnyPart[]): string[] {
+  return to
+    .filter((part) => !from.some((other) => other.id === part.id))
+    .map((part) => {
+      if (part.slot === "ram") return `${part.gb} GB of memory`;
+      if (part.slot === "psu") return `a ${part.watts} W power supply`;
+      return shortName(part);
+    });
+}
+
 const at = ({ fps, resolution }: Goal) => `${fps} fps at ${resolution}`;
 
 function gameReasons({ gpu, gpuBasis, reached }: Choice) {
@@ -107,15 +120,10 @@ function forGame({ game, fps, res, extra }: Extract<Answers, { use: "games" }>):
       reached.fps > 60
         ? `You also need a ${reached.fps} Hz screen. A 60 Hz screen shows only 60 of those frames each second.`
         : null,
-    also: free.length > 0 ? `The same parts should also manage ${free.map(at).join(" and ")}.` : null,
+    also: free.length > 0 ? `The same parts should also manage ${inWords(free.map(at))}.` : null,
     upgrade: paid
       ? {
-          text: `${[
-            paid.cpu.id !== choice.cpu.id && shortName(paid.cpu),
-            paid.gpu && paid.gpu.id !== choice.gpu?.id && shortName(paid.gpu),
-          ]
-            .filter(Boolean)
-            .join(" and ")} would take you to ${at(paid.reached)}.`,
+          text: `${inWords(changes(everyPart(wanted), everyPart(gameWanted(paid, extra))))} would take you to ${at(paid.reached)}.`,
           lei: to50(cost(everyPart(gameWanted(paid, extra))) - cost(everyPart(wanted))),
         }
       : { text: "This is as far as the parts on our list go.", lei: null },
@@ -158,7 +166,7 @@ function forWork({ work, extra }: Extract<Answers, { use: "create" }>): Build {
     gpu: profile.upgrade.gpu ? card(profile.upgrade.gpu) : wanted.gpu,
   };
   return assemble(wanted, profile.reasons, {
-    title: `A PC for making ${profile.name}`,
+    title: `A PC for ${profile.name}`,
     missed: null,
     label: profile.basis.label,
     evidence: [{ about: "The whole PC", basis: profile.basis }],
