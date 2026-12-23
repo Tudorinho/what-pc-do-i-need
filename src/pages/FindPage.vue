@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, watchEffect } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import BuildResult from "../result/BuildResult.vue";
 import { parseAnswers, toQuery } from "../survey/address";
 import { isComplete } from "../survey/questions";
 import SurveyPanels from "../survey/SurveyPanels.vue";
@@ -19,6 +20,6 @@ watchEffect(() => {
 </script>
 
 <template>
-  <h1 v-if="finished">Your PC</h1>
+  <BuildResult v-if="finished" :answers="finished" />
   <SurveyPanels v-else :answers="answers" />
 </template>
