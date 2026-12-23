@@ -1,0 +1,90 @@
+@import "@fontsource-variable/gabarito";
+
+:root {
+  --ink: #1d1246;
+  --sun: #ffc629;
+  --coral: #ff6652;
+  --sky: #8ad4ff;
+  --grass: #58b947;
+  --violet: #6a43e0;
+  --pink: #ffb3c7;
+  --edge: clamp(1.125rem, 3vw, 2.5rem);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font:
+    400 1.125rem/1.45 "Gabarito Variable",
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-width: 20rem;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+h1 {
+  font-size: clamp(2.375rem, 6vw, 5.75rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 3vw, 2.625rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Headings take focus when the page changes under a keyboard or screen reader. They are not controls. */
+[tabindex="-1"]:focus {
+  outline: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
