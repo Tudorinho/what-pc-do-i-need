@@ -102,3 +102,46 @@ export interface Parts {
   psu: Psu[];
   case: Case[];
 }
+
+export interface Game {
+  id: GameId;
+  name: string;
+  /** The settings every judgement about this game assumes. */
+  settings: string;
+  /** Needs the larger drive. */
+  bigInstall: boolean;
+}
+
+/** The highest frame rate the survey offers that a part reaches, or 0 when it reaches none of them. */
+export type Reaches = 0 | Target;
+
+export interface Source {
+  title: string;
+  url: string;
+  /** The day the page was read, as YYYY-MM-DD. */
+  read: string;
+}
+
+export interface Measured {
+  label: "Measured";
+  fps: number;
+  settings: string;
+  /** Can be higher than the resolution judged: a harder test also proves the easier case. */
+  resolution: Resolution;
+  bench: string;
+  source: Source;
+}
+
+/** Deliberately has no fps field: the site never shows a number nobody measured. */
+export interface Estimate {
+  label: "Estimate";
+  why: string;
+  sources: [Source, ...Source[]];
+}
+
+export type Basis = Measured | Estimate;
+
+export interface Judgement {
+  reaches: Reaches;
+  basis: Basis;
+}
