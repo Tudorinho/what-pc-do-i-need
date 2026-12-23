@@ -47,7 +47,7 @@ const facts = [
   {
     question: "Why this part and not a similar one?",
     answer:
-      "We take the cheapest part on a short list that does the job. The list has one or two of each kind, so a similar part on sale can be just as good.",
+      "We take the cheapest part on a short list that does the job. The list is short on purpose, so a similar part on sale can be just as good.",
     background: "#1d1246",
     text: "#fff",
   },
